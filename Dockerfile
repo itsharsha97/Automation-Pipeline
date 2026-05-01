@@ -5,8 +5,8 @@ ENV PYTHONUNBUFFERED=1
 
 WORKDIR /app
 
-COPY pyproject.toml README.md ./
-COPY src ./src
+COPY github-plugin-github-openai-curated-complete/repo/pyproject.toml github-plugin-github-openai-curated-complete/repo/README.md ./
+COPY github-plugin-github-openai-curated-complete/repo/src ./src
 
 RUN pip install --no-cache-dir --upgrade pip \
     && pip install --no-cache-dir .
