@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "api-data-extraction-pipeline"
+version = "0.1.0"
+description = "Extract, transform, and load data from public REST APIs into PostgreSQL."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "psycopg2-binary>=2.9.9",
+  "pydantic-settings>=2.2.1",
+  "python-dotenv>=1.0.1",
+  "requests>=2.31.0",
+  "SQLAlchemy>=2.0.27",
+  "tenacity>=8.2.3",
+  "typer>=0.12.3",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.0.0",
+  "ruff>=0.4.0",
+]
+
+[project.scripts]
+api-data-pipeline = "api_data_pipeline.cli:app"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
